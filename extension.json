@@ -1,0 +1,11 @@
+{
+    "name": "Mobile Compact",
+    "version": "1.0.0",
+    "description": "A mobile-first theme designed specifically for phone screens. Features bottom navigation bar, floating action button, card-based layout, and touch-optimized controls.",
+    "author": "Nova",
+    "homepage": "https://github.com/lolpota/forgeui-mobile-compact",
+    "tags": ["mobile", "theme", "ui", "compact", "touch", "phone", "mobile-first"],
+    "sd_version": "2.1.0",
+    "forgeui_compatible": true,
+    "a1111_compatible": true
+}

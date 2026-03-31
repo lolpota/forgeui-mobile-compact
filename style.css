@@ -1,0 +1,609 @@
+/* ===========================================
+   ForgeUI Mobile Compact Theme
+   Mobile-first design with bottom nav, FAB,
+   and touch-optimized interface
+   =========================================== */
+
+/* CSS Variables - Dark theme optimized for OLED */
+:root {
+    --mc-bg: #0a0a0f;
+    --mc-surface: #12121a;
+    --mc-card: #1a1a24;
+    --mc-elevated: #22222e;
+    --mc-accent: #7c3aed;
+    --mc-accent-light: #a855f7;
+    --mc-success: #10b981;
+    --mc-warning: #f59e0b;
+    --mc-error: #ef4444;
+    --mc-text: #f1f5f9;
+    --mc-text-secondary: #94a3b8;
+    --mc-border: #2d2d3a;
+    --mc-radius: 12px;
+    --mc-radius-lg: 20px;
+}
+
+/* Mobile-first base styles */
+body {
+    background: var(--mc-bg) !important;
+    color: var(--mc-text) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Apply mobile class via JS */
+body.mobile-compact {
+    padding-bottom: 80px !important;
+}
+
+/* Container - Full width on mobile */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    .gradio-container,
+    .contain,
+    .main,
+    #tabs {
+        max-width: 100vw !important;
+        padding: 12px !important;
+        padding-bottom: 90px !important;
+        margin: 0 !important;
+    }
+
+    /* Hide desktop header */
+    .gradio-header,
+    header:not(.mobile-nav) {
+        display: none !important;
+    }
+}
+
+/* ===========================================
+   Card-Based Layout
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    /* Convert sections to cards */
+    .gr-box,
+    .gr-panel,
+    .gr-group,
+    fieldset,
+    .fieldset {
+        background: var(--mc-card) !important;
+        border: 1px solid var(--mc-border) !important;
+        border-radius: var(--mc-radius) !important;
+        padding: 16px !important;
+        margin-bottom: 12px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+    }
+
+    /* Card headers */
+    .gr-box > label,
+    .gr-panel > label,
+    legend {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        color: var(--mc-text-secondary) !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        margin-bottom: 12px !important;
+        padding-bottom: 8px !important;
+        border-bottom: 1px solid var(--mc-border) !important;
+    }
+}
+
+/* ===========================================
+   Touch-Optimized Inputs
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    /* Text inputs */
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    textarea,
+    select {
+        background: var(--mc-surface) !important;
+        border: 2px solid var(--mc-border) !important;
+        border-radius: var(--mc-radius) !important;
+        color: var(--mc-text) !important;
+        font-size: 16px !important;
+        min-height: 52px !important;
+        padding: 14px 16px !important;
+        transition: all 0.2s ease !important;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: var(--mc-accent) !important;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3) !important;
+        outline: none !important;
+    }
+
+    /* Prompt textareas - larger for visibility */
+    textarea[id*="prompt"],
+    textarea[label*="prompt" i],
+    textarea[placeholder*="prompt" i] {
+        min-height: 140px !important;
+        font-size: 17px !important;
+        line-height: 1.5 !important;
+        background: linear-gradient(var(--mc-card), var(--mc-surface)) !important;
+    }
+
+    /* Sliders - touch friendly */
+    input[type="range"] {
+        height: 8px !important;
+        -webkit-appearance: none !important;
+        background: var(--mc-border) !important;
+        border-radius: 4px !important;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none !important;
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 50% !important;
+        background: var(--mc-accent) !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 8px rgba(124, 58, 237, 0.5) !important;
+    }
+
+    /* Number inputs - hide spinner, add +/- buttons via JS */
+    input[type="number"] {
+        -moz-appearance: textfield !important;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none !important;
+    }
+}
+
+/* ===========================================
+   Buttons - Mobile Optimized
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    button,
+    .gr-button,
+    .btn {
+        min-height: 52px !important;
+        min-width: 52px !important;
+        font-size: 16px !important;
+        font-weight: 500 !important;
+        padding: 14px 24px !important;
+        border-radius: var(--mc-radius) !important;
+        background: var(--mc-elevated) !important;
+        border: none !important;
+        color: var(--mc-text) !important;
+        transition: all 0.2s ease !important;
+        touch-action: manipulation !important;
+    }
+
+    button:active {
+        transform: scale(0.97) !important;
+        background: var(--mc-card) !important;
+    }
+
+    /* Primary action buttons */
+    button.primary,
+    button[id*="generate"],
+    button[id*="Generate"],
+    .primary-btn {
+        background: linear-gradient(135deg, var(--mc-accent), var(--mc-accent-light)) !important;
+        color: white !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4) !important;
+    }
+
+    button.primary:active,
+    button[id*="generate"]:active {
+        background: linear-gradient(135deg, var(--mc-accent-light), var(--mc-accent)) !important;
+    }
+
+    /* Secondary/outline buttons */
+    button.secondary,
+    .btn-secondary {
+        background: transparent !important;
+        border: 2px solid var(--mc-border) !important;
+        color: var(--mc-text) !important;
+    }
+
+    /* Icon-only buttons */
+    button.icon-only,
+    button[aria-label] {
+        min-width: 52px !important;
+        width: 52px !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    /* Stop/interrupt button */
+    button[id*="stop"],
+    button[id*="interrupt"],
+    button[id*="skip"] {
+        background: linear-gradient(135deg, var(--mc-error), #dc2626) !important;
+    }
+}
+
+/* ===========================================
+   Tabs - Horizontal Scroll
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    .tab-nav,
+    .tabs,
+    nav.tab-nav,
+    .tabs-nav {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        gap: 4px !important;
+        padding: 4px 8px !important;
+        background: var(--mc-surface) !important;
+        border-radius: var(--mc-radius) !important;
+        margin-bottom: 12px !important;
+    }
+
+    .tab-nav::-webkit-scrollbar,
+    .tabs::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .tab-nav button,
+    .tabs button,
+    nav button {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        padding: 12px 16px !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 8px !important;
+        color: var(--mc-text-secondary) !important;
+    }
+
+    .tab-nav button.selected,
+    .tab-nav button.active,
+    .tabs button.selected {
+        background: var(--mc-accent) !important;
+        color: white !important;
+    }
+}
+
+/* ===========================================
+   Accordions - Collapsible Sections
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    details,
+    .accordion,
+    .gr-accordion {
+        background: var(--mc-card) !important;
+        border: 1px solid var(--mc-border) !important;
+        border-radius: var(--mc-radius) !important;
+        margin-bottom: 8px !important;
+        overflow: hidden !important;
+    }
+
+    details summary,
+    .accordion summary,
+    .gr-accordion > summary {
+        padding: 16px !important;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        background: var(--mc-card) !important;
+        cursor: pointer !important;
+        list-style: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    details summary::after {
+        content: '▼' !important;
+        font-size: 12px !important;
+        color: var(--mc-text-secondary) !important;
+        transition: transform 0.2s ease !important;
+    }
+
+    details[open] summary::after {
+        transform: rotate(180deg) !important;
+    }
+
+    details[open] summary {
+        border-bottom: 1px solid var(--mc-border) !important;
+    }
+
+    details > *:not(summary),
+    .accordion-content {
+        padding: 12px !important;
+    }
+}
+
+/* ===========================================
+   Image Gallery - Grid Layout
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    .gallery,
+    .output-gallery,
+    [id*="gallery"],
+    [id*="output"] {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .gallery img,
+    .output-gallery img,
+    [id*="gallery"] img {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1 !important;
+        object-fit: cover !important;
+        border-radius: var(--mc-radius) !important;
+        border: 2px solid var(--mc-border) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .gallery img:active {
+        transform: scale(1.02) !important;
+        border-color: var(--mc-accent) !important;
+    }
+}
+
+/* ===========================================
+   Progress & Status
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    .progress,
+    .progress-bar,
+    [class*="progress"] {
+        height: 8px !important;
+        border-radius: 4px !important;
+        background: var(--mc-surface) !important;
+        overflow: hidden !important;
+    }
+
+    .progress-bar {
+        background: linear-gradient(90deg, var(--mc-accent), var(--mc-accent-light)) !important;
+    }
+
+    /* Status messages */
+    .status,
+    [id*="status"],
+    [id*="progress"] {
+        font-size: 14px !important;
+        color: var(--mc-text-secondary) !important;
+        text-align: center !important;
+        padding: 8px !important;
+    }
+}
+
+/* ===========================================
+   Bottom Navigation Bar
+   =========================================== */
+.mc-bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 64px !important;
+    background: linear-gradient(180deg, rgba(18, 18, 26, 0.98), rgba(10, 10, 15, 0.99)) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-top: 1px solid var(--mc-border) !important;
+    display: flex !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    z-index: 100000 !important;
+    padding: 0 8px !important;
+    padding-bottom: env(safe-area-inset-bottom, 0) !important;
+}
+
+.mc-nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 64px !important;
+    min-height: 56px !important;
+    border-radius: 16px !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--mc-text-secondary) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.mc-nav-item .mc-nav-icon {
+    font-size: 24px !important;
+    margin-bottom: 2px !important;
+}
+
+.mc-nav-item.active {
+    background: rgba(124, 58, 237, 0.15) !important;
+    color: var(--mc-accent) !important;
+}
+
+.mc-nav-item:active {
+    transform: scale(0.95) !important;
+    background: rgba(124, 58, 237, 0.2) !important;
+}
+
+/* ===========================================
+   Floating Action Button (FAB)
+   =========================================== */
+.mc-fab {
+    position: fixed !important;
+    bottom: 80px !important;
+    right: 16px !important;
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, var(--mc-accent), var(--mc-accent-light)) !important;
+    border: none !important;
+    box-shadow: 0 6px 24px rgba(124, 58, 237, 0.5), 0 0 0 0 rgba(124, 58, 237, 0.4) !important;
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 28px !important;
+    cursor: pointer !important;
+    z-index: 99999 !important;
+    transition: all 0.3s ease !important;
+}
+
+@media screen and (max-width: 768px), (pointer: coarse) {
+    .mc-fab {
+        display: flex !important;
+    }
+}
+
+.mc-fab:active {
+    transform: scale(0.9) !important;
+}
+
+.mc-fab.generating {
+    background: linear-gradient(135deg, var(--mc-warning), var(--mc-error)) !important;
+    animation: mc-pulse 1.5s infinite !important;
+}
+
+@keyframes mc-pulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(124, 58, 237, 0.5); }
+    50% { box-shadow: 0 6px 32px rgba(239, 68, 68, 0.7); }
+}
+
+/* ===========================================
+   Quick Settings Panel
+   =========================================== */
+.mc-quick-settings {
+    position: fixed !important;
+    bottom: 144px !important;
+    left: 16px !important;
+    right: 16px !important;
+    background: var(--mc-card) !important;
+    border: 1px solid var(--mc-border) !important;
+    border-radius: var(--mc-radius-lg) !important;
+    padding: 16px !important;
+    display: none !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    z-index: 99998 !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+
+.mc-quick-settings.visible {
+    display: flex !important;
+    animation: mc-slide-up 0.2s ease !important;
+}
+
+@keyframes mc-slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===========================================
+   Scrollbar - Minimal
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    ::-webkit-scrollbar {
+        width: 4px !important;
+        height: 4px !important;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--mc-surface) !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--mc-accent) !important;
+        border-radius: 2px !important;
+    }
+}
+
+/* ===========================================
+   Responsive Utilities
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    /* Hide less critical elements */
+    .hidden-mobile,
+    [data-mobile-hide="true"] {
+        display: none !important;
+    }
+
+    /* Reduce padding on nested elements */
+    .gr-box .gr-box,
+    .gr-panel .gr-panel {
+        padding: 12px !important;
+    }
+
+    /* Full width on mobile */
+    .gradio-row,
+    .gr-row {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .gradio-row > *,
+    .gr-row > * {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Smaller labels */
+    label,
+    .label-wrap {
+        font-size: 13px !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* Info text */
+    .info,
+    .help-text,
+    [class*="hint"] {
+        font-size: 12px !important;
+        color: var(--mc-text-secondary) !important;
+    }
+}
+
+/* ===========================================
+   Dark Mode Enhancements
+   =========================================== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark !important;
+    }
+
+    /* Ensure good contrast */
+    ::selection {
+        background: var(--mc-accent) !important;
+        color: white !important;
+    }
+}
+
+/* ===========================================
+   Accessibility
+   =========================================== */
+@media screen and (max-width: 768px), (pointer: coarse) {
+    /* Focus indicators */
+    *:focus {
+        outline: 2px solid var(--mc-accent) !important;
+        outline-offset: 2px !important;
+    }
+
+    /* Skip to content */
+    .skip-link {
+        position: absolute !important;
+        top: -100px !important;
+        left: 0 !important;
+        background: var(--mc-accent) !important;
+        color: white !important;
+        padding: 16px !important;
+        z-index: 999999 !important;
+    }
+
+    .skip-link:focus {
+        top: 0 !important;
+    }
+}
